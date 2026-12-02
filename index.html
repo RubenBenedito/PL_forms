@@ -49,7 +49,7 @@
         <input type="text" id="city" name="city" autocomplete="address-level2" required>
 
         <label for="postal-code">Código postal</label>
-        <input type="text" id="postal-code" name="postal_code" autocomplete="postal-code" required>
+        <input type="text" id="postal-code" name="postal_code" autocomplete="postal-code" pattern="[0-9]{4}-[0-9]{3}" title="Use o formato 1234-567" required>
 
         <label for="loc">País</label>
         <select id="loc" name="country" autocomplete="country-name" required>
