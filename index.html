@@ -60,17 +60,27 @@
       <fieldset>
         <legend>Detalhes de pagamento</legend>
 
+        <fieldset>
+          <legend>Tipo de cartão de crédito</legend>
+
+          <input type="radio" id="card-type-visa" name="card_type" value="visa" required>
+          <label for="card-type-visa">Visa</label>
+
+          <input type="radio" id="card-type-mastercard" name="card_type" value="mastercard">
+          <label for="card-type-mastercard">Mastercard</label>
+
+          <input type="radio" id="card-type-sas" name="card_type" value="sas">
+          <label for="card-type-sas">SAS</label>
+        </fieldset>
+
         <label for="cardholder">Nome no cartão</label>
         <input type="text" id="cardholder" name="cardholder" autocomplete="cc-name" required>
 
         <label for="card-number">Número do cartão</label>
-        <input type="text" id="card-number" name="card_number" inputmode="numeric" autocomplete="cc-number" required>
+        <input type="text" id="card-number" name="card_number" inputmode="numeric" autocomplete="cc-number" pattern="[0-9]{13,19}" title="Introduza entre 13 e 19 dígitos, sem espaços" required>
 
         <label for="expiry">Data de validade</label>
         <input type="month" id="expiry" name="expiry" autocomplete="cc-exp" required>
-
-        <label for="security-code">Código de segurança</label>
-        <input type="password" id="security-code" name="security_code" inputmode="numeric" autocomplete="cc-csc" required>
       </fieldset>
 
       <fieldset>
