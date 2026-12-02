@@ -3,6 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="styles.css">
   <title>Formulário de Registo</title>
     <script type="text/javascript" src="loadloc.js" defer></script>
 </head>
@@ -28,16 +29,16 @@
         </select>
 
         <label for="first-name">Primeiro nome</label>
-        <input type="text" id="first-name" name="first_name" autocomplete="given-name" required>
+        <input type="text" id="first-name" name="first_name" autocomplete="given-name" placeholder="O seu primeiro nome" required>
 
         <label for="last-name">Sobrenome</label>
-        <input type="text" id="last-name" name="last_name" autocomplete="family-name" required>
+        <input type="text" id="last-name" name="last_name" autocomplete="family-name" placeholder="O seu apelido" required>
 
         <label for="email">E-mail</label>
-        <input type="email" id="email" name="email" autocomplete="email" required>
+        <input type="email" id="email" name="email" autocomplete="email" placeholder="nome@exemplo.pt" required>
 
         <label for="phone">Telefone</label>
-        <input type="tel" id="phone" name="phone" autocomplete="tel">
+        <input type="tel" id="phone" name="phone" autocomplete="tel" placeholder="912 345 678">
       </fieldset>
 
 
@@ -45,13 +46,13 @@
         <legend>Endereço</legend>
 
         <label for="address">Morada</label>
-        <input type="text" id="address" name="address" autocomplete="street-address" required>
+        <input type="text" id="address" name="address" autocomplete="street-address" placeholder="Rua, número, andar" required>
 
         <label for="city">Cidade</label>
-        <input type="text" id="city" name="city" autocomplete="address-level2" required>
+        <input type="text" id="city" name="city" autocomplete="address-level2" placeholder="Cidade" required>
 
         <label for="postal-code">Código postal</label>
-        <input type="text" id="postal-code" name="postal_code" autocomplete="postal-code" pattern="[0-9]{4}-[0-9]{3}" title="Use o formato 1234-567" required>
+        <input type="text" id="postal-code" name="postal_code" autocomplete="postal-code" placeholder="1234-567" pattern="[0-9]{4}-[0-9]{3}" title="Use o formato 1234-567" required>
 
         <label for="loc">País</label>
         <select id="loc" name="country" autocomplete="country-name" required>
@@ -63,24 +64,19 @@
       <fieldset>
         <legend>Detalhes de pagamento</legend>
 
-        <fieldset>
-          <legend>Tipo de cartão de crédito</legend>
+        <fieldset class="card-types">
+          <legend>Tipo de cartão de crédito (obrigatório)</legend>
 
-          <input type="radio" id="card-type-visa" name="card_type" value="visa" required>
-          <label for="card-type-visa">Visa</label>
-
-          <input type="radio" id="card-type-mastercard" name="card_type" value="mastercard">
-          <label for="card-type-mastercard">Mastercard</label>
-
-          <input type="radio" id="card-type-sas" name="card_type" value="sas">
-          <label for="card-type-sas">SAS</label>
+          <label class="choice-label"><input type="radio" id="card-type-visa" name="card_type" value="visa" required> Visa</label>
+          <label class="choice-label"><input type="radio" id="card-type-mastercard" name="card_type" value="mastercard"> Mastercard</label>
+          <label class="choice-label"><input type="radio" id="card-type-sas" name="card_type" value="sas"> SAS</label>
         </fieldset>
 
         <label for="cardholder">Nome no cartão</label>
-        <input type="text" id="cardholder" name="cardholder" autocomplete="cc-name" required>
+        <input type="text" id="cardholder" name="cardholder" autocomplete="cc-name" placeholder="Nome como aparece no cartão" required>
 
         <label for="card-number">Número do cartão</label>
-        <input type="text" id="card-number" name="card_number" inputmode="numeric" autocomplete="cc-number" pattern="[0-9]{13,19}" title="Introduza entre 13 e 19 dígitos, sem espaços" required>
+        <input type="text" id="card-number" name="card_number" inputmode="numeric" autocomplete="cc-number" placeholder="13 a 19 dígitos" pattern="[0-9]{13,19}" title="Introduza entre 13 e 19 dígitos, sem espaços" required>
 
         <label for="expiry">Data de validade</label>
         <input type="month" id="expiry" name="expiry" autocomplete="cc-exp" required>
@@ -90,8 +86,7 @@
       <fieldset>
         <legend>Termos e condições</legend>
 
-        <input type="checkbox" id="terms" name="terms" required>
-        <label for="terms">Li e aceito os termos e condições.</label>
+        <label class="choice-label terms-label"><input type="checkbox" id="terms" name="terms" required> Li e aceito os termos e condições.</label>
       </fieldset>
 
 
