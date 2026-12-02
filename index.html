@@ -17,8 +17,20 @@
       <fieldset>
         <legend>Informações pessoais</legend>
 
-        <label for="name">Nome completo</label>
-        <input type="text" id="name" name="name" autocomplete="name" required>
+        <label for="title">Título</label>
+        <select id="title" name="title">
+          <option value="">Selecione um título (opcional)</option>
+          <option value="sr">Sr.</option>
+          <option value="sra">Sra.</option>
+          <option value="dr">Dr.</option>
+          <option value="prof">Prof.</option>
+        </select>
+
+        <label for="first-name">Primeiro nome</label>
+        <input type="text" id="first-name" name="first_name" autocomplete="given-name" required>
+
+        <label for="last-name">Sobrenome</label>
+        <input type="text" id="last-name" name="last_name" autocomplete="family-name" required>
 
         <label for="email">E-mail</label>
         <input type="email" id="email" name="email" autocomplete="email" required>
