@@ -138,6 +138,19 @@ select:user-invalid {
     border-color: #c44836;
 }
 
+/* Mostra mensagens de validação junto aos campos com erros. */
+.form-error {
+    display: block;
+    margin-top: 6px;
+    color: #c44836;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.form-error[hidden] {
+    display: none;
+}
+
 /* Dispõe as opções de cartão numa grelha que se adapta ao espaço disponível. */
 .card-types {
     display: grid;
