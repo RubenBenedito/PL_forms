@@ -64,6 +64,18 @@
             return requiredMessages[control.id] || "Preencha este campo.";
         }
 
+        if (control.id === "phone" && control.value.trim() !== "") {
+            const digitCount = control.value.replace(/\D/g, "").length;
+
+            if (digitCount < 7) {
+                return "O telefone deve ter pelo menos 7 algarismos.";
+            }
+
+            if (digitCount > 15) {
+                return "O telefone não pode ultrapassar 15 algarismos.";
+            }
+        }
+
         if (control.validity.typeMismatch) {
             return "Introduza um endereço de email válido.";
         }
@@ -74,7 +86,13 @@
             }
 
             if (control.id === "card-number") {
-                return "Introduza entre 13 e 19 dígitos, sem espaços.";
+                const digitCount = control.value.replace(/\D/g, "").length;
+
+                if (digitCount < 13) {
+                    return "O número do cartão deve ter pelo menos 13 dígitos.";
+                }
+
+                return "O número do cartão não pode ultrapassar 19 dígitos.";
             }
         }
 
@@ -83,6 +101,78 @@
         }
 
         return "";
+    }
+
+    // Formata o código postal (adição do "-");
+    function formatPostalCode(control) {
+        const cursorPosition = control.selectionStart;
+        const prefix = cursorPosition === null
+            ? control.value
+            : control.value.slice(0, cursorPosition);
+        const digitsBeforeCursor = prefix.replace(/\D/g, "").length;
+        const digits = control.value.replace(/\D/g, "").slice(0, 7);
+        const formattedValue = digits.length >= 4
+            ? `${digits.slice(0, 4)}-${digits.slice(4)}`
+            : digits;
+
+        if (control.value !== formattedValue) {
+            control.value = formattedValue;
+
+            if (cursorPosition !== null) {
+                const hasHyphenBeforeCursor = digitsBeforeCursor >= 4 && digits.length >= 4;
+                const newCursorPosition = Math.min(
+                    digitsBeforeCursor + (hasHyphenBeforeCursor ? 1 : 0),
+                    formattedValue.length
+                );
+                control.setSelectionRange(newCursorPosition, newCursorPosition);
+            }
+        }
+    }
+
+    // Agrupa os algarismos do telefone de três em três.
+    function formatPhoneNumber(control) {
+        const cursorPosition = control.selectionStart;
+        const prefix = cursorPosition === null
+            ? control.value
+            : control.value.slice(0, cursorPosition);
+        const digitsBeforeCursor = prefix.replace(/\D/g, "").length;
+        const hasInternationalPrefix = /^\s*\+/.test(control.value);
+        const digits = control.value.replace(/\D/g, "").slice(0, 15);
+        const groupedDigits = digits.replace(/(\d{3})(?=\d)/g, "$1 ");
+        const formattedValue = `${hasInternationalPrefix ? "+" : ""}${groupedDigits}`;
+
+        if (control.value !== formattedValue) {
+            control.value = formattedValue;
+
+            if (cursorPosition !== null) {
+                const spacesBeforeCursor = Math.floor(Math.max(digitsBeforeCursor - 1, 0) / 3);
+                const prefixLength = hasInternationalPrefix ? 1 : 0;
+                const newCursorPosition = Math.min(
+                    prefixLength + digitsBeforeCursor + spacesBeforeCursor,
+                    formattedValue.length
+                );
+                control.setSelectionRange(newCursorPosition, newCursorPosition);
+            }
+        }
+    }
+
+    // Aceita apenas algarismos e limita o cartão a 19 dígitos.
+    function limitCardNumber(control) {
+        const cursorPosition = control.selectionStart;
+        const prefix = cursorPosition === null
+            ? control.value
+            : control.value.slice(0, cursorPosition);
+        const digitsBeforeCursor = prefix.replace(/\D/g, "").length;
+        const digits = control.value.replace(/\D/g, "").slice(0, 19);
+
+        if (control.value !== digits) {
+            control.value = digits;
+
+            if (cursorPosition !== null) {
+                const newCursorPosition = Math.min(digitsBeforeCursor, digits.length);
+                control.setSelectionRange(newCursorPosition, newCursorPosition);
+            }
+        }
     }
 
 
@@ -151,6 +241,14 @@
 
         // Valida novamente o campo depois de o utilizador interagir.
         function validateAfterInteraction() {
+            if (control.id === "postal-code") {
+                formatPostalCode(control);
+            } else if (control.id === "phone") {
+                formatPhoneNumber(control);
+            } else if (control.id === "card-number") {
+                limitCardNumber(control);
+            }
+
             touchedControls.add(control);
             updateControl(control, true);
         }
