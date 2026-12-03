@@ -1,0 +1,242 @@
+:root {
+    /* Define a paleta de cores reutilizada em várias partes da página. */
+    color-scheme: light;
+    --page-blue: #c9def8;
+    --panel-blue: #deedff;
+    --line-blue: #b8cfe5;
+    --ink: #1d2b39;
+    --muted: #647587;
+    --coral: #ff6b52;
+    --green: #2f9e79;
+    --action: #087df0;
+    --action-hover: #0668ca;
+}
+
+/* Faz com que a largura dos elementos inclua o preenchimento e as bordas. */
+* {
+    box-sizing: border-box;
+}
+
+/* Define o aspeto geral, a tipografia e a altura mínima da página. */
+body {
+    min-height: 100vh;
+    margin: 0;
+    background: var(--page-blue);
+    color: var(--ink);
+    font-family: "Trebuchet MS", "Segoe UI", sans-serif;
+    line-height: 1.45;
+}
+
+/* Mantém o cabeçalho e o conteúdo centrados e limita a sua largura. */
+header,
+main {
+    width: min(920px, calc(100% - 32px));
+    margin-inline: auto;
+}
+
+/* Adiciona espaço à volta do cabeçalho. */
+header {
+    padding: 28px 4px 8px;
+}
+
+/* Formata o título principal. */
+h1 {
+    margin: 0;
+    font-size: 26px;
+    font-weight: 700;
+}
+
+/* Cria espaço abaixo do conteúdo principal. */
+main {
+    margin-bottom: 36px;
+}
+
+/* Dá ao formulário fundo, contorno, cantos arredondados e sombra. */
+form {
+    padding: 20px;
+    border: 1px solid #b5d0ed;
+    border-radius: 12px;
+    background: var(--panel-blue);
+    box-shadow: 0 10px 28px rgb(34 72 112 / 12%);
+}
+
+/* Organiza os grupos do formulário com contorno e espaçamento interno. */
+fieldset {
+    min-width: 0;
+    margin: 0 0 22px;
+    padding: 18px;
+    border: 1px solid var(--line-blue);
+    border-radius: 10px;
+    background: rgb(255 255 255 / 14%);
+}
+
+/* Destaca o título de cada grupo do formulário. */
+legend {
+    padding: 2px 16px;
+    border: 1px solid var(--green);
+    border-radius: 999px;
+    background: var(--coral);
+    color: #fff;
+    font-size: 16px;
+    font-weight: 700;
+}
+
+/* Apresenta cada etiqueta numa linha própria e destaca o texto. */
+label {
+    display: block;
+    margin-top: 12px;
+    font-size: 15px;
+    font-weight: 700;
+}
+
+/* Acrescenta um asterisco às etiquetas seguidas de campos obrigatórios. */
+label:has(+ input[required])::after,
+label:has(+ select[required])::after {
+    color: #c44836;
+    content: " *";
+}
+
+/* Uniformiza o tamanho e o aspeto dos campos de texto e das listas. */
+input:not([type="radio"]):not([type="checkbox"]):not([type="submit"]),
+select {
+    display: block;
+    width: 100%;
+    min-height: 50px;
+    margin-top: 6px;
+    padding: 11px 15px;
+    border: 1px solid #c4cfda;
+    border-radius: 10px;
+    background: #fff;
+    color: var(--ink);
+    font: inherit;
+    font-size: 16px;
+}
+
+/* Define a cor do texto de exemplo dentro dos campos. */
+input::placeholder {
+    color: var(--muted);
+    opacity: 1;
+}
+
+/* Realça o campo atualmente focado para facilitar a navegação. */
+input:focus-visible,
+select:focus-visible {
+    border-color: var(--action);
+    outline: 3px solid rgb(8 125 240 / 22%);
+    outline-offset: 1px;
+}
+
+/* Mostra com uma borda verde os campos cuja validação é válida. */
+input:user-valid,
+select:user-valid {
+    border-color: var(--green);
+}
+
+/* Mostra com uma borda vermelha os campos cuja validação falhou. */
+input:user-invalid,
+select:user-invalid {
+    border-color: #c44836;
+}
+
+/* Dispõe as opções de cartão numa grelha que se adapta ao espaço disponível. */
+.card-types {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 10px;
+    align-items: center;
+    margin-bottom: 18px;
+}
+
+/* Faz o título das opções ocupar toda a largura da grelha. */
+.card-types legend {
+    grid-column: 1 / -1;
+}
+
+/* Apresenta cada opção como uma etiqueta clicável alinhada com o controlo. */
+.choice-label {
+    display: flex;
+    min-height: 44px;
+    align-items: center;
+    gap: 9px;
+    margin: 0;
+    padding: 9px 12px;
+    border: 1px solid var(--line-blue);
+    border-radius: 8px;
+    background: #fff;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 650;
+}
+
+/* Define o tamanho e a cor de seleção das caixas e dos botões de opção. */
+input[type="radio"],
+input[type="checkbox"] {
+    width: 18px;
+    height: 18px;
+    flex: 0 0 auto;
+    margin: 0;
+    accent-color: var(--action);
+}
+
+/* Mantém a etiqueta dos termos ajustada ao texto sem exceder o contentor. */
+.terms-label {
+    width: fit-content;
+    max-width: 100%;
+}
+
+/* Dá destaque ao botão de envio e torna-o largo e fácil de selecionar. */
+input[type="submit"] {
+    display: block;
+    width: 100%;
+    min-height: 52px;
+    padding: 12px 18px;
+    border: 0;
+    border-radius: 8px;
+    background: var(--action);
+    color: #fff;
+    cursor: pointer;
+    font: inherit;
+    font-size: 17px;
+    font-weight: 700;
+}
+
+/* Escurece o botão de envio quando o ponteiro passa por cima. */
+input[type="submit"]:hover {
+    background: var(--action-hover);
+}
+
+/* Indica visualmente quando o botão de envio recebe foco pelo teclado. */
+input[type="submit"]:focus-visible {
+    outline: 3px solid rgb(8 125 240 / 35%);
+    outline-offset: 3px;
+}
+
+/* Ajusta o layout para ecrãs estreitos, como os de telemóveis. */
+@media (max-width: 560px) {
+    /* Reduz as margens laterais do cabeçalho e do conteúdo. */
+    header,
+    main {
+        width: min(100% - 20px, 920px);
+    }
+
+    /* Reduz o espaço acima do cabeçalho em ecrãs pequenos. */
+    header {
+        padding-top: 20px;
+    }
+
+    /* Reduz o preenchimento do formulário em ecrãs pequenos. */
+    form {
+        padding: 12px;
+    }
+
+    /* Reduz o espaço dos grupos do formulário em ecrãs pequenos. */
+    fieldset {
+        margin-bottom: 16px;
+        padding: 14px;
+    }
+
+    /* Apresenta as opções de cartão numa única coluna. */
+    .card-types {
+        grid-template-columns: 1fr;
+    }
+}
