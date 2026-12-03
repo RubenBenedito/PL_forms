@@ -77,7 +77,7 @@
         <input type="text" id="cardholder" name="cardholder" autocomplete="cc-name" placeholder="Nome como aparece no cartão" required>
 
         <label for="card-number">Número do cartão</label>
-        <input type="text" id="card-number" name="card_number" inputmode="numeric" autocomplete="cc-number" placeholder="13 a 19 dígitos" pattern="[0-9]{13,19}" title="Introduza entre 13 e 19 dígitos, sem espaços" required>
+        <input type="text" id="card-number" name="card_number" inputmode="numeric" autocomplete="cc-number" placeholder="13 a 19 dígitos" minlength="13" maxlength="19" pattern="[0-9]{13,19}" title="Introduza entre 13 e 19 dígitos, sem espaços" required>
 
         <label for="expiry">Data de validade</label>
         <input type="month" id="expiry" name="expiry" autocomplete="cc-exp" required>
